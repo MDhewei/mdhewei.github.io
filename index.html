@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wei He, PhD</title>
+<meta name="claude:search" content="An academic personal website for a computational biologist, with research themes, software tools, a filterable publication list, appointments, talks, mentoring and contact details. A bright, light hero shows an illustrated CRISPR tiling-screen signal over a protein domain map. Also called a faculty homepage, lab page or online CV.">
+<meta name="description" content="Wei He, PhD — computational biologist at MD Anderson Cancer Center building AI methods that link protein structure with CRISPR functional genomics.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0b1a26);--alt:light-dark(#f1f4f6,#102434);--ink:light-dark(#0c1b26,#e8eef2);--mute:light-dark(#4d5f6b,#9fb2bf);
+--line:light-dark(#d9e1e6,#21384a);--accent:light-dark(#e0463a,#ff6f5e);--sky:light-dark(#0b6fa8,#8fd3ff);
+--deep:light-dark(#ffffff,#0a2236);--deep2:light-dark(#e6f3fc,#0f3049);--onDeep:light-dark(#0c1b26,#eaf3f8);--muteDeep:light-dark(#4f6372,#a8c3d4);--edge:light-dark(#d6e4ee,#1d4562);--coral:#f2554a;--skyD:light-dark(#0b6fa8,#8fd3ff);--fig:light-dark(#f5f9fc,#06192a);--bar:light-dark(#9fb8c9,#3d6c8c);--axis:light-dark(#c3d4e0,#2a516e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Hanken Grotesk",Inter,system-ui,sans-serif;line-height:1.08;margin:0}
+h2{font-size:clamp(30px,3.6vw,44px);font-weight:700;letter-spacing:-.01em}
+h3{font-size:19px;font-weight:700}
+a{color:var(--sky);text-decoration-thickness:1px;text-underline-offset:3px}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+p{margin:0 0 1em}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(48px,6vw,96px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.alt{background:var(--alt)}
+.lede{color:var(--mute);font-size:17px;max-width:62ch;margin-top:14px}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px 40px;margin-bottom:36px}
+
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:var(--deep);color:var(--onDeep);border-bottom:1px solid var(--edge)}
+nav .wrap{display:flex;align-items:center;gap:24px;padding:12px max(5vw,16px)}
+nav .me{font:700 18px "Hanken Grotesk",sans-serif;color:var(--onDeep);text-decoration:none;flex:none}
+nav .scroll{display:flex;gap:4px;margin-left:auto;scrollbar-width:none}
+nav .scroll a{color:var(--muteDeep);text-decoration:none;font-size:15px;padding:10px 12px;border-radius:8px;white-space:nowrap}
+nav .scroll a:hover{color:var(--onDeep);background:var(--deep2)}
+.scroll{overflow-x:auto}.scroll a{flex:none}
+
+/* hero */
+.hero{background:radial-gradient(120% 100% at 90% 0%,var(--deep2),var(--deep) 65%);color:var(--onDeep)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(28px,4vw,64px);align-items:center}
+.hero h1{font-size:clamp(44px,6vw,76px);font-weight:300;letter-spacing:-.02em;color:var(--onDeep)}
+.hero h1 b{font-weight:700}
+.id{display:flex;align-items:center;gap:clamp(16px,2.4vw,28px)}
+.id img{width:clamp(96px,11vw,132px);height:auto;aspect-ratio:1;object-fit:cover;object-position:50% 40%;border-radius:50%;border:4px solid var(--deep);box-shadow:0 0 0 2px var(--edge),0 14px 30px -14px #0b6fa880;flex:none}
+.role{font-size:18px;color:var(--muteDeep);margin:18px 0 22px}
+.role strong{color:var(--onDeep);font-weight:600}
+.hero p.sum{font-size:17px;max-width:56ch;color:var(--onDeep)}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 18px;border-radius:999px;font-weight:600;font-size:15px;text-decoration:none;border:1px solid var(--edge);color:var(--onDeep);background:var(--deep)}
+.btn.pri{background:var(--coral);border-color:var(--coral);color:#fff}
+.btn:hover{border-color:var(--onDeep)}
+.btn svg{width:18px;height:18px;fill:currentColor}
+.fig{background:var(--fig);border:1px solid var(--edge);box-shadow:0 20px 50px -30px #0b6fa855;border-radius:18px;padding:18px 18px 12px}
+.fig svg{display:block;width:100%;height:auto}
+.fig .cap{font-size:13px;color:var(--muteDeep);margin-top:8px}
+.hero .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:clamp(36px,5vw,64px);border-top:1px solid var(--edge)}
+.stats div{padding:20px 16px 0 0}
+.stats b{display:block;font:300 clamp(36px,4.4vw,56px)/1 "Hanken Grotesk",sans-serif;color:var(--onDeep)}
+.stats b em{font-style:normal;color:var(--coral)}
+.stats span{font-size:14px;color:var(--muteDeep)}
+
+/* research */
+.themes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px;background:var(--line);border:2px solid var(--line);border-radius:16px;overflow:hidden}
+.theme{background:var(--bg);padding:clamp(22px,3vw,36px)}
+.theme .k{font-size:14px;color:var(--accent);font-weight:600;margin-bottom:8px}
+.theme p{color:var(--mute);margin:10px 0 0}
+.theme .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.tag{font-size:13px;padding:3px 10px;border-radius:999px;background:var(--alt);color:var(--ink)}
+
+/* software */
+.tools{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.tool{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column}
+.tool h3{font-size:22px}
+.tool .y{font-size:13px;color:var(--mute);margin-top:4px}
+.tool p{margin:12px 0 16px;color:var(--ink);font-size:15px}
+.tool .tl{margin-top:auto;display:flex;gap:14px;font-size:14px;font-weight:600}
+.tool.new{border-color:var(--accent)}
+
+/* pubs */
+.ctrl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:24px}
+.seg{display:flex;border:1px solid var(--line);border-radius:999px;padding:3px;background:var(--bg)}
+.seg button{font:inherit;font-size:15px;min-height:40px;padding:0 16px;border:0;border-radius:999px;background:none;color:var(--mute);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+#q{font:inherit;font-size:16px;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:999px;background:var(--bg);color:var(--ink);flex:1 1 220px;max-width:360px}
+.count{font-size:14px;color:var(--mute)}
+.yr{display:grid;grid-template-columns:72px minmax(0,1fr);gap:0 24px;border-top:1px solid var(--line);padding-block:18px}
+.yr>b{font:300 28px/1 "Hanken Grotesk",sans-serif;color:var(--mute);padding-top:4px}
+.pub{padding:8px 0 10px}
+.pub .t{font-weight:600;font-size:16.5px;line-height:1.4}
+.pub .a{color:var(--mute);font-size:15px;margin-top:3px}
+.pub .a strong{color:var(--ink)}
+.pub .j{font-size:15px;margin-top:2px}
+.pub .j i{font-weight:600}
+.pub .lead{display:inline-block;font-size:12.5px;font-weight:600;color:var(--accent);border:1px solid currentColor;border-radius:999px;padding:0 8px;margin-left:6px;vertical-align:2px}
+.note{font-size:14px;color:var(--mute);margin-top:16px}
+
+/* cv */
+.cv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,56px)}
+.cv h3{font-size:22px;margin-bottom:16px;padding-bottom:10px;border-bottom:2px solid var(--ink)}
+.item{padding:12px 0;border-bottom:1px solid var(--line)}
+.item .w{font-size:13.5px;color:var(--accent);font-weight:600}
+.item .h{font-weight:600}
+.item .d{color:var(--mute);font-size:15px}
+.rev{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+
+/* contact */
+.contact{background:var(--deep2);color:var(--onDeep)}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px;align-items:end}
+.contact h2{color:var(--onDeep);font-weight:300;font-size:clamp(34px,4.6vw,58px)}
+.contact p{color:var(--muteDeep);font-size:17px;margin-top:16px}
+.contact dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px 20px;font-size:16px}
+.contact dt{color:var(--muteDeep)}
+.contact dd{margin:0;color:var(--onDeep);overflow-wrap:anywhere}
+.contact a{color:var(--skyD)}
+footer{background:var(--deep2);color:var(--muteDeep);font-size:13.5px;border-top:1px solid var(--edge);padding:18px max(5vw,16px)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
+
+#hero .t1{fill:var(--onDeep)}#hero .t2{fill:var(--muteDeep)}#hero .ax{stroke:var(--axis)}#hero .bk{fill:var(--axis)}#hero .b0{fill:var(--bar)}#hero .ln{stroke:var(--skyD)}
+@media(max-width:960px){.hero .wrap,.contact .wrap{grid-template-columns:minmax(0,1fr)}.cv{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.themes{grid-template-columns:minmax(0,1fr)}.hero .stats{grid-template-columns:repeat(2,minmax(0,1fr))}.yr{grid-template-columns:minmax(0,1fr)}.yr>b{font-size:22px;padding-bottom:4px}nav .me{display:none}nav .scroll{margin-left:0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<nav aria-label="Sections">
+  <div class="wrap">
+    <a class="me" href="#top">Wei He, PhD</a>
+    <div class="scroll">
+      <a href="#research">Research</a>
+      <a href="#software">Software</a>
+      <a href="#publications">Publications</a>
+      <a href="#cv">CV</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero band" id="top">
+  <div class="wrap">
+    <div>
+      <div class="id"><img src="photo.jpg" alt="Portrait of Wei He" width="400" height="400"><h1><b>Wei He</b>, PhD</h1></div>
+      <div class="role"><strong>Instructor</strong>, Department of Epigenetics &amp; Molecular Carcinogenesis<br>The University of Texas MD Anderson Cancer Center, Houston</div>
+      <p class="sum">I build AI methods that connect protein sequence and structure with causal functional genomics. By pairing AlphaFold structures, protein language models and graph neural networks with CRISPR tiling and mutagenesis screens, I map which residues, domains and interfaces a protein needs — and which mutations create vulnerabilities in cancer.</p>
+      <div class="links">
+        <a class="btn pri" href="#publications">Publications</a>
+        <a class="btn" href="https://scholar.google.com/citations?user=HJsKV8IAAAAJ&amp;hl=en"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 24a7 7 0 1 1 0-14 7 7 0 0 1 0 14zm0-24L0 9.5l4.84 3.94A8 8 0 0 1 12 9a8 8 0 0 1 7.16 4.44L24 9.5z"/></svg>Google Scholar</a>
+        <a class="btn" href="https://github.com/MDhewei"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.72 1.22 1.87.87 2.33.66.07-.52.28-.87.5-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a>
+        <a class="btn" href="https://www.linkedin.com/in/hwkobe/"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M0 1.15C0 .52.52 0 1.17 0h13.66C15.48 0 16 .52 16 1.15v13.7c0 .63-.52 1.15-1.17 1.15H1.17C.52 16 0 15.48 0 14.85V1.15zm4.94 12.24V6.17H2.54v7.22h2.4zM3.74 5.18c.84 0 1.36-.55 1.36-1.25-.02-.71-.52-1.25-1.34-1.25-.82 0-1.36.54-1.36 1.25 0 .7.52 1.25 1.33 1.25h.01zm4.91 8.21V9.36c0-.22.02-.43.08-.58.17-.43.57-.88 1.23-.88.87 0 1.21.66 1.21 1.63v3.86h2.4V9.25c0-2.22-1.18-3.25-2.76-3.25-1.27 0-1.84.7-2.16 1.19v.02h-.02l.02-.02V6.17h-2.4c.03.68 0 7.22 0 7.22h2.4z"/></svg>LinkedIn</a>
+        <a class="btn" href="mailto:whe3@mdanderson.org">Email</a>
+      </div>
+    </div>
+    <figure class="fig" style="margin:0">
+      <svg id="hero" viewBox="0 0 640 400" role="img" aria-label="Illustration: a CRISPR tiling-screen signal along a protein, with peaks over the domains it identifies as essential"></svg>
+      <figcaption class="cap">Illustration of the idea behind ProTiler: tiling sgRNAs along a protein reveals the domains a cell depends on.</figcaption>
+    </figure>
+  </div>
+  <div class="wrap stats">
+    <div><b>25</b><span>peer-reviewed papers</span></div>
+    <div><b><em>9</em></b><span>as first or co-first author</span></div>
+    <div><b>8</b><span>open computational tools</span></div>
+    <div><b>16</b><span>collaborative studies, incl. <i>Cell</i> and <i>Nature</i></span></div>
+  </div>
+</header>
+
+<section class="band" id="research">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <h2>Experimentally grounded AI for protein function</h2>
+        <p class="lede">My program develops biological AI that is trained and tested against causal screens — to predict functional protein units, interpret disease variants and find mutation-selective vulnerabilities in epigenetic regulators and C2H2 zinc-finger proteins.</p>
+      </div>
+    </div>
+    <div class="themes" id="themes"></div>
+  </div>
+</section>
+
+<section class="band alt" id="software">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <h2>Software &amp; resources</h2>
+        <p class="lede">Eight tools spanning CRISPR screen analysis, guide design and structural bioinformatics. Code is open at <a href="https://github.com/MDhewei">github.com/MDhewei</a>.</p>
+      </div>
+    </div>
+    <div class="tools" id="tools"></div>
+  </div>
+</section>
+
+<section class="band" id="publications">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <h2>Publications</h2>
+        <p class="lede">Full citation record on <a href="https://scholar.google.com/citations?user=HJsKV8IAAAAJ&amp;hl=en">Google Scholar</a>. Including <i>Cell</i>, <i>Nature</i>, <i>Cell Systems</i>, <i>Nature Communications</i>, <i>Science Advances</i>, <i>Nucleic Acids Research</i> and <i>Nature Structural &amp; Molecular Biology</i>. * co-first author · # corresponding author.</p>
+      </div>
+    </div>
+    <div class="ctrl">
+      <div class="seg" role="group" aria-label="Filter publications">
+        <button id="f-all" data-f="all" aria-pressed="true">All</button>
+        <button id="f-lead" data-f="lead" aria-pressed="false">First / co-first</button>
+        <button id="f-col" data-f="col" aria-pressed="false">Collaborative</button>
+      </div>
+      <input id="q" type="search" placeholder="Search title, journal or author" aria-label="Search publications">
+      <span class="count" id="count"></span>
+    </div>
+    <div id="pubs"></div>
+  </div>
+</section>
+
+<section class="band alt" id="cv">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <h2>Training, teaching &amp; service</h2>
+      </div>
+    </div>
+    <div class="cv">
+      <div>
+        <h3>Appointments &amp; education</h3>
+        <div class="item"><div class="w">2023 – present</div><div class="h">Instructor</div><div class="d">Dept. of Epigenetics &amp; Molecular Carcinogenesis, MD Anderson Cancer Center</div></div>
+        <div class="item"><div class="w">2017 – 2023</div><div class="h">Postdoctoral Fellow</div><div class="d">Laboratory of Dr. Han Xu, MD Anderson Cancer Center</div></div>
+        <div class="item"><div class="w">2012 – 2017</div><div class="h">PhD, Bioinformatics</div><div class="d">University of Science and Technology of China · advisor Dr. Liwen Niu · structural bioinformatics of protein–ligand and metal-binding interactions</div></div>
+        <div class="item"><div class="w">2008 – 2012</div><div class="h">BS, Bioengineering</div><div class="d">Nanjing University of Science and Technology</div></div>
+        <div class="item"><div class="w">2015</div><div class="h">“Qiu Shi” Award for Graduate Students</div><div class="d">University of Science and Technology of China</div></div>
+      </div>
+      <div>
+        <h3>Talks &amp; teaching</h3>
+        <div class="item"><div class="w">ISMB 2026 · Washington, DC</div><div class="h">Deciphering protein mutation–phenotype linkages from CRISPR-based tiling mutagenesis screens</div><div class="d">Invited talk, 3D Track, July 2026</div></div>
+        <div class="item"><div class="w">2025 · MD Anderson</div><div class="h">Mechanistic insights into proteomic mutation–phenotype linkages from tiling mutagenesis screens</div><div class="d">Invited talk, Center for Cancer Epigenetics Annual Retreat</div></div>
+        <div class="item"><div class="w">2019 – 2021</div><div class="h">Teaching Assistant, Practices in Bioinformatics</div><div class="d">Graduate School of Biomedical Sciences, MD Anderson; delivered lectures, course materials and assessments</div></div>
+        <div class="item"><div class="w">2015</div><div class="h">Teaching Assistant, Experiments of Protein Crystallography</div><div class="d">University of Science and Technology of China</div></div>
+      </div>
+      <div>
+        <h3>Mentoring &amp; service</h3>
+        <div class="item"><div class="w">Trainees</div><div class="d">One PhD student (single-cell framework GECapture, in preparation) and four summer or graduate trainees, three of whom co-authored papers in <i>Nature Communications</i>, <i>Bioinformatics</i> and <i>GPB</i>.</div></div>
+        <div class="item"><div class="w">2024 – present</div><div class="h">Academic Review Committee</div><div class="d">Division of Education &amp; Training, MD Anderson — reviews symposium abstracts, poster competitions and Distinguished Faculty Mentor Award nominations</div></div>
+        <div class="item"><div class="w">Peer review</div><div class="rev" id="rev"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band contact" id="contact">
+  <div class="wrap">
+    <div>
+      <h2>Let’s work on protein function together.</h2>
+      <p>I welcome collaborations on CRISPR tiling, base- and prime-editing screens, variant interpretation and structure-aware machine learning.</p>
+    </div>
+    <dl>
+      <dt>Email</dt><dd><a href="mailto:whe3@mdanderson.org">whe3@mdanderson.org</a></dd>
+      <dt>Scholar</dt><dd><a href="https://scholar.google.com/citations?user=HJsKV8IAAAAJ&amp;hl=en">Google Scholar profile</a></dd>
+      <dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/hwkobe/">linkedin.com/in/hwkobe</a></dd>
+      <dt>Code</dt><dd><a href="https://github.com/MDhewei">github.com/MDhewei</a></dd>
+      <dt>Office</dt><dd>MD Anderson Cancer Center<br>1515 Holcombe Blvd, Houston, TX 77030</dd>
+    </dl>
+  </div>
+</section>
+<footer><div class="wrap"><span>© 2026 Wei He</span><span>Updated December 2026</span></div></footer>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const themes=[
+ {k:'Functional structural units',t:'Which parts of a protein does a cell need?',p:'ProTiler and its successor ProTiler-FSU combine tiling-screen signal with AlphaFold structure and language-model embeddings to define functional units at domain and sub-domain resolution.',tags:['CRISPR tiling','AlphaFold','GNNs']},
+ {k:'Mutation to phenotype',t:'Reading variant effects at residue resolution',p:'ProTiler-Mut maps base- and prime-editing mutagenesis screens onto residues, substructures and interfaces, and finds separation-of-function mutations that break one activity while sparing another.',tags:['Base editing','Prime editing','Variant interpretation']},
+ {k:'C2H2 zinc-finger proteins',t:'Finger-resolved maps of the largest TF family',p:'Systematic, finger-by-finger functional mapping of human C2H2 zinc-finger proteins to reveal which fingers drive cancer dependencies.',tags:['Transcription factors','Cancer dependency']},
+ {k:'Epigenetic regulators & CRISPR design',t:'Selective vulnerabilities and better guides',p:'Mutation-selective vulnerabilities in chromatin regulators such as PRMTs and p300, built on models of sgRNA efficiency and specificity (MOFF, GuideVar, GuidePro).',tags:['PRMT5','p300','Off-target prediction']}
+];
+document.getElementById('themes').innerHTML=themes.map(x=>`<div class="theme"><div class="k">${x.k}</div><h3>${x.t}</h3><p>${x.p}</p><div class="tags">${x.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div></div>`).join('');
+
+const tools=[
+ {n:'ProTiler-Mut',y:'Cell Systems 2026',d:'Mutation-to-phenotype mapping from tiling mutagenesis screens at residue, substructure and interface resolution.',p:'https://doi.org/10.1016/j.cels.2026.101651',new:1},
+ {n:'ProTiler',y:'Nature Communications 2019',d:'De novo identification of essential protein domains from CRISPR-Cas9 tiling screens.',p:'https://www.nature.com/articles/s41467-019-12489-8',c:'https://github.com/MDhewei/protiler'},
+ {n:'MOFF',y:'Nature Communications 2022',d:'Model-based predictor of CRISPR/Cas9 off-target effects.',p:'https://www.nature.com/articles/s41467-022-28028-x',c:'https://github.com/MDhewei/MOFF'},
+ {n:'GuideVar',y:'Nucleic Acids Research 2023',d:'Transfer-learning framework for on- and off-target prediction with high-fidelity Cas9 variants.',p:'https://academic.oup.com/nar/article/51/18/9880/7249918',c:'https://github.com/MDhewei/GuideVar'},
+ {n:'GuidePro',y:'Bioinformatics 2021',d:'Two-layer ensemble predictor for prioritizing sgRNAs in protein knockouts.',p:'https://academic.oup.com/bioinformatics/article/37/1/134/6062394',c:'https://bioinformatics.mdanderson.org/apps/GuidePro/',cl:'Web server'},
+ {n:'AFTME',y:'Genomics, Proteomics & Bioinformatics 2022',d:'Automated mapping of protein sub-pockets to small-molecule fragments.',c:'https://github.com/MDhewei/AFTME'},
+ {n:'mFASD',y:'Bioinformatics 2015',d:'Structure-based discrimination of metal-binding site types.',p:'https://academic.oup.com/bioinformatics/article/31/12/1938/213722',c:'https://github.com/MDhewei/mFASD'},
+ {n:'LibME',y:'FEBS Open Bio 2016',d:'Automated extraction of 3D ligand-binding motifs for analysing protein–ligand recognition.'}
+];
+document.getElementById('tools').innerHTML=tools.map(x=>`<div class="tool${x.new?' new':''}"><h3>${x.n}</h3><div class="y">${x.y}</div><p>${x.d}</p><div class="tl">${x.p?`<a href="${x.p}">Paper</a>`:''}${x.c?`<a href="${x.c}">${x.cl||'Code'}</a>`:''}</div></div>`).join('');
+
+// publications: [year, authors, title, journal, details, lead(1)/collab(0), url]
+const P=[
+ [2026,'He W*, Huang JW*, Wang Y*, Hayward SB, et al.','Deciphering protein mutation-phenotype linkages from CRISPR-based tiling mutagenesis screens','Cell Systems','17(8):101651',1,'https://doi.org/10.1016/j.cels.2026.101651'],
+ [2026,'Yin L*, He W*, Wang Y, Zhang H, et al.','FACS-based genome-wide CRISPR screening platform identifies modulators of CD47','Frontiers in Immunology','16:1684539',1,'https://doi.org/10.3389/fimmu.2025.1684539'],
+ [2026,'Yu M, Das P, Wang J, Fu R, Horton JR, … He W, et al.','Modulating BCL11A levels and DNA binding to control fetal hemoglobin production in adult-like HUDEP-2 cells','Cell Reports','45(12):118340',0,'https://doi.org/10.1016/j.celrep.2026.118340'],
+ [2026,'Wang Y, Liu B, Fu R, He W, McGrail DJ, Xu H, Bedford MT','A methylation-dependent reader couples arginine methylation to S6K2 signaling in vivo','Science Advances','12(43):eaei1547',0,'https://doi.org/10.1126/sciadv.aei1547'],
+ [2026,'Fu R, Wang Y, Rehman I, … He W, et al.','Acquired resistance to the PRMT5 inhibitor confers collateral sensitivity to MEK inhibition in MTAP-null non-small cell lung cancer','Biomolecules','16(8):1198',0,'https://doi.org/10.3390/biom16081198'],
+ [2026,'Yu F, Zhou Q, Yu W, … He W, et al.','Tumor-associated macrophages promote chemoresistance to paclitaxel via activating NOTCH2-JAG1 juxtacrine signaling','Molecular Cancer','25:135',0,'https://doi.org/10.1186/s12943-025-02546-w'],
+ [2026,'Masud W, Russo L, Chapdelaine-Trépanier V, Hayward SB, He W, et al.','A base editing resource for functional annotation of DNA repair variants in breast-derived cell models','Frontiers in Cell and Developmental Biology','14:1714494',0],
+ [2025,'Li Y, Dang NK, He W, Returan M, et al.','Pol θ-mediated end-joining uses microhomologies containing mismatches','Nature Communications','16(1):6085',0],
+ [2024,'Xu L, Peng F, Luo Q, Ding Y, Yuan F, Zheng L, He W, et al.','IRE1α silences dsRNA to prevent taxane-induced pyroptosis in triple-negative breast cancer','Cell','187(25):7248–7266',0],
+ [2024,'Samer EK, Morris SA, Hutter CM, … He W, Fu R, Xu H, et al.','Deciphering the impact of genomic variation on function','Nature','633(8028):47–57',0],
+ [2024,'Wang Y, Zhou J, He W, Fu R, Shi L, Dang NK, et al.','SART3 reads methylarginine-marked glycine- and arginine-rich motifs','Cell Reports','43(7):114459',0],
+ [2024,'Chen S, Hou J, Jaffery R, … He W, Wang SY, et al.','MTA-cooperative PRMT5 inhibitors enhance T cell-mediated antitumor activity in MTAP-loss tumors','Journal for ImmunoTherapy of Cancer','12(9):e009600',0],
+ [2024,'Xuan F, Xuan H, Huang M, He W, Xu H, Shi X, Wen H','The Tudor-knot domain of KAT5 regulates nucleosomal substrate acetylation','Journal of Molecular Biology','436(7):168414',0,'https://doi.org/10.1016/j.jmb.2023.168414'],
+ [2023,'Zhang L*, He W*, Fu R, Wang S, Chen Y, Xu H','Guide-specific loss of efficiency and off-target reduction with Cas9 variants','Nucleic Acids Research','51(18):9880–9893',1,'https://academic.oup.com/nar/article/51/18/9880/7249918'],
+ [2023,'Xu L, Xuan H, He W, Zhang L, Huang M, Li K, Wen H, Xu H, Shi X','TAZ2 truncation confers overactivation of p300 and cellular vulnerability to HDAC inhibition','Nature Communications','14(1):5362',0,'https://www.nature.com/articles/s41467-023-41245-2'],
+ [2023,'Zheng C, Wei Y, Zhang P, … He W, et al.','CRISPR–Cas9-based functional interrogation of unconventional translatome reveals human cancer dependency on cryptic non-canonical open reading frames','Nature Structural & Molecular Biology','30:1878–1892',0],
+ [2022,'Fu R*, He W*, Dou J, Villarreal OD, Bedford E, et al.','Systematic decomposition of sequence determinants governing CRISPR/Cas9 specificity','Nature Communications','13:474',1,'https://www.nature.com/articles/s41467-022-28028-x'],
+ [2022,'Yang L*, He W*#, Yun Y, Gao Y, Zhu Z, Teng M, Liang Z, Niu L','Defining a global map of functional group-based 3D ligand-binding motifs','Genomics, Proteomics & Bioinformatics','20(4):765–779',1],
+ [2021,'He W, Wang H, Wei Y, Jiang Z, Tang Y, Chen Y, et al.','GuidePro: a multi-source ensemble predictor for prioritizing sgRNAs in CRISPR/Cas9 protein knockouts','Bioinformatics','37(1):134–136',1,'https://academic.oup.com/bioinformatics/article/37/1/134/6062394'],
+ [2021,'Sun M, Wang Y, Zheng C, … He W, et al.','Systematic functional interrogation of human pseudogenes using CRISPRi','Genome Biology','22:1–29',0],
+ [2019,'He W*, Zhang L*, Villarreal OD, Fu R, Bedford E, Dou J, et al.','De novo identification of essential protein domains from CRISPR-Cas9 tiling-sgRNA knockout screens','Nature Communications','10:4541',1,'https://www.nature.com/articles/s41467-019-12489-8'],
+ [2019,'Gao G, Zhang L, Villarreal OD, He W, Su D, Bedford E, et al.','PRMT1 loss sensitizes cells to PRMT5 inhibition','Nucleic Acids Research','47:5038–5048',0,'https://academic.oup.com/nar/article/47/10/5038/5420533'],
+ [2016,'He W, Liang Z, Teng M, Niu L','LibME — automatic extraction of 3D ligand-binding motifs for mechanistic analysis of protein–ligand recognition','FEBS Open Bio','6:1331–1340',1],
+ [2015,'He W, Liang Z, Teng M, Niu L','mFASD: a structure-based algorithm for discriminating different types of metal-binding sites','Bioinformatics','31:1938–1944',1,'https://academic.oup.com/bioinformatics/article/31/12/1938/213722'],
+ [2014,'Liu H, Zhang M, He W, Zhu Z, Teng M, Gao Y, et al.','Structural insights into yeast histone chaperone Hif1: a scaffold protein recruiting protein complexes to core histones','Biochemical Journal','462:465–473',0]
+];
+let f='all';
+const pubsEl=document.getElementById('pubs'),qEl=document.getElementById('q'),countEl=document.getElementById('count');
+const render=()=>{
+ const q=qEl.value.trim().toLowerCase();
+ const L=P.filter(p=>(f==='all'||(f==='lead')===!!p[5])&&(!q||(p[1]+' '+p[2]+' '+p[3]).toLowerCase().includes(q)));
+ const ys=[...new Set(L.map(p=>p[0]))];
+ pubsEl.innerHTML=ys.map(y=>`<div class="yr"><b>${y}</b><div>${L.filter(p=>p[0]===y).map(p=>{
+   const t=esc(p[2]);
+   return `<div class="pub"><div class="t">${p[6]?`<a href="${p[6]}" style="color:inherit">${t}</a>`:t}${p[5]?'<span class="lead">Lead author</span>':''}</div><div class="a">${esc(p[1]).replace(/He W(\*?#?)/,'<strong>He W$1</strong>')}</div><div class="j"><i>${esc(p[3])}</i>, ${y};${esc(p[4])}</div></div>`}).join('')}</div></div>`).join('')||'<p class="note">No publications match that search.</p>';
+ countEl.textContent=`${L.length} of ${P.length}`;
+};
+document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>{f=b.dataset.f;document.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-pressed',x===b));render()}));
+qEl.addEventListener('input',render);
+render();
+
+document.getElementById('rev').innerHTML=['Nature Communications','Bioinformatics','PLOS Computational Biology','npj Genomic Medicine','Computers in Biology and Medicine','BioFactors','Frontiers in Oncology','FEBS Open Bio','Chemical Biology & Drug Design','J. Bioinformatics & Computational Biology'].map(j=>`<span class="tag">${esc(j)}</span>`).join('');
+
+// hero illustration: tiling score, structure confidence, domain map
+const svg=document.getElementById('hero');
+let s=7;const rnd=()=>(s=(s*16807)%2147483647)/2147483647;
+const W=640,x0=118,x1=622,N=150,doms=[[0.16,0.27,'Zinc-finger array'],[0.47,0.66,'Catalytic domain'],[0.82,0.88,'Interface']];
+const inD=t=>doms.some(d=>t>=d[0]&&t<=d[1]);
+const g=t=>doms.reduce((a,d)=>{const c=(d[0]+d[1])/2,w=(d[1]-d[0])/2;return a+Math.exp(-(((t-c)/w)**2)*1.6)},0);
+const bw=(x1-x0)/N;let bars='',pl='';
+for(let i=0;i<N;i++){const t=i/(N-1),v=Math.min(1,g(t)*0.85+rnd()*0.22-0.04),h=Math.max(2,v*120);
+ bars+=`<rect x="${(x0+i*bw).toFixed(1)}" y="${(150-h).toFixed(1)}" width="${(bw*0.62).toFixed(1)}" height="${h.toFixed(1)}" rx="1" ${inD(t)&&v>0.45?'fill="#f2554a"':'class="b0"'}/>`;
+ const c=Math.min(1,0.35+g(t)*0.6+rnd()*0.08);pl+=`${i?'L':'M'}${(x0+i*bw).toFixed(1)} ${(260-c*70).toFixed(1)}`;}
+const lab=(y,a,b)=>`<text x="0" y="${y}" class="t1" font-size="14" font-weight="600" font-family="Inter,sans-serif">${a}</text><text x="0" y="${y+18}" class="t2" font-size="12.5" font-family="Inter,sans-serif">${b}</text>`;
+const dx=t=>x0+t*(x1-x0);
+svg.innerHTML=`
+<line x1="${x0}" y1="150" x2="${x1}" y2="150" class="ax"/>
+${bars}
+${lab(80,'CRISPR','tiling score')}
+<line x1="${x0}" y1="260" x2="${x1}" y2="260" class="ax"/>
+<path d="${pl}" fill="none" class="ln" stroke-width="2"/>
+${lab(214,'Structure','confidence')}
+<rect x="${x0}" y="318" width="${x1-x0}" height="10" rx="5" class="bk"/>
+${doms.map(d=>`<rect x="${dx(d[0])}" y="306" width="${dx(d[1])-dx(d[0])}" height="34" rx="8" fill="#f2554a"/><text x="${(dx(d[0])+dx(d[1]))/2}" y="362" text-anchor="middle" class="t1" font-size="12.5" font-family="Inter,sans-serif">${d[2]}</text><line x1="${(dx(d[0])+dx(d[1]))/2}" y1="${306}" x2="${(dx(d[0])+dx(d[1]))/2}" y2="160" stroke="#f2554a" stroke-opacity=".4" stroke-dasharray="3 4"/>`).join('')}
+${lab(318,'Protein','N → C')}
+<text x="${x0}" y="392" class="t2" font-size="12" font-family="Inter,sans-serif">Residue 1</text><text x="${x1}" y="392" text-anchor="end" class="t2" font-size="12" font-family="Inter,sans-serif">Residue 900</text>`;
+}
+</script>
+</body>
+</html>
