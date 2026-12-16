@@ -24,6 +24,7 @@ h3{font-size:19px;font-weight:700}
 a{color:var(--sky);text-decoration-thickness:1px;text-underline-offset:3px}
 a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 p{margin:0 0 1em}
+.sum,.lede,.dir p,.plat p,.contact p,.tool p{text-align:justify;hyphens:auto;-webkit-hyphens:auto}
 .wrap{max-width:1240px;margin:0 auto}
 .band{padding-block:clamp(48px,6vw,96px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 .alt{background:var(--alt)}
@@ -41,8 +42,10 @@ nav .scroll a:hover{color:var(--onDeep);background:var(--deep2)}
 
 /* hero */
 .hero{background:radial-gradient(120% 100% at 90% 0%,var(--deep2),var(--deep) 65%);color:var(--onDeep)}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(28px,4vw,64px);align-items:center}
-.hero h1{font-size:clamp(44px,6vw,76px);font-weight:300;letter-spacing:-.02em;color:var(--onDeep)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(28px,4vw,48px)}
+.intro{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center}
+.intro .sum{margin:0;max-width:none}
+.hero h1{white-space:nowrap;font-size:clamp(38px,5vw,64px);font-weight:300;letter-spacing:-.02em;color:var(--onDeep)}
 .hero h1 b{font-weight:700}
 .id{display:flex;align-items:center;gap:clamp(16px,2.4vw,28px)}
 .id img{width:clamp(96px,11vw,132px);height:auto;aspect-ratio:1;object-fit:cover;object-position:50% 40%;border-radius:50%;border:4px solid var(--deep);box-shadow:0 0 0 2px var(--edge),0 14px 30px -14px #0b6fa880;flex:none}
@@ -131,7 +134,7 @@ footer{background:var(--deep2);color:var(--muteDeep);font-size:13.5px;border-top
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 
 #hero .t1{fill:var(--onDeep)}#hero .t2{fill:var(--muteDeep)}#hero .ax{stroke:var(--axis)}#hero .bk{fill:var(--axis)}#hero .b0{fill:var(--bar)}#hero .ln{stroke:var(--skyD)}
-@media(max-width:960px){.hero .wrap,.contact .wrap{grid-template-columns:minmax(0,1fr)}.cv{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:960px){.intro,.hero .wrap,.contact .wrap{grid-template-columns:minmax(0,1fr)}.cv{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:700px){.themes{grid-template-columns:minmax(0,1fr)}.hero .stats{grid-template-columns:repeat(2,minmax(0,1fr))}.yr{grid-template-columns:minmax(0,1fr)}.yr>b{font-size:22px;padding-bottom:4px}nav .me{display:none}nav .scroll{margin-left:0}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
@@ -153,10 +156,9 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 
 <header class="hero band" id="top">
   <div class="wrap">
-    <div>
+    <div class="intro"><div>
       <div class="id"><img src="photo.jpg" alt="Portrait of Wei He" width="400" height="400"><h1><b>Wei He</b>, PhD</h1></div>
       <div class="role"><strong>Instructor</strong>, Department of Epigenetics &amp; Molecular Carcinogenesis<br>The University of Texas MD Anderson Cancer Center, Houston</div>
-      <p class="sum">I build AI methods that connect protein sequence and structure with causal functional genomics. By pairing AlphaFold structures, protein language models and graph neural networks with CRISPR tiling and mutagenesis screens, I map which residues, domains and interfaces a protein needs — and which mutations create vulnerabilities in cancer.</p>
       <div class="links">
         <a class="btn pri" href="#publications">Publications</a>
         <a class="btn" href="https://scholar.google.com/citations?user=HJsKV8IAAAAJ&amp;hl=en"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 24a7 7 0 1 1 0-14 7 7 0 0 1 0 14zm0-24L0 9.5l4.84 3.94A8 8 0 0 1 12 9a8 8 0 0 1 7.16 4.44L24 9.5z"/></svg>Google Scholar</a>
@@ -164,6 +166,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
         <a class="btn" href="https://www.linkedin.com/in/hwkobe/"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M0 1.15C0 .52.52 0 1.17 0h13.66C15.48 0 16 .52 16 1.15v13.7c0 .63-.52 1.15-1.17 1.15H1.17C.52 16 0 15.48 0 14.85V1.15zm4.94 12.24V6.17H2.54v7.22h2.4zM3.74 5.18c.84 0 1.36-.55 1.36-1.25-.02-.71-.52-1.25-1.34-1.25-.82 0-1.36.54-1.36 1.25 0 .7.52 1.25 1.33 1.25h.01zm4.91 8.21V9.36c0-.22.02-.43.08-.58.17-.43.57-.88 1.23-.88.87 0 1.21.66 1.21 1.63v3.86h2.4V9.25c0-2.22-1.18-3.25-2.76-3.25-1.27 0-1.84.7-2.16 1.19v.02h-.02l.02-.02V6.17h-2.4c.03.68 0 7.22 0 7.22h2.4z"/></svg>LinkedIn</a>
         <a class="btn" href="mailto:whe3@mdanderson.org">Email</a>
       </div>
+    </div>
+    <p class="sum">I build AI methods that connect protein sequence and structure with causal functional genomics. By pairing AlphaFold structures, protein language models and graph neural networks with CRISPR tiling and mutagenesis screens, I map which residues, domains and interfaces a protein needs — and which mutations create vulnerabilities in cancer.</p>
     </div>
     <figure class="fig" style="margin:0">
       <a href="figs/platform.jpg" style="display:block;cursor:zoom-in"><img src="figs/platform.jpg" alt="ProTiler platform: multiplex library design, CRISPR tiling screens, the ProTiler computational suite and high-resolution protein function" width="1320" height="700"></a>
