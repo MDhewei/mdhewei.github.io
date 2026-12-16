@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Wei He, PhD</title>
-<meta name="claude:search" content="An academic personal website for a computational biologist, with research themes, software tools, a filterable publication list, appointments, talks, mentoring and contact details. A bright, light hero shows an illustrated CRISPR tiling-screen signal over a protein domain map. Also called a faculty homepage, lab page or online CV.">
+<meta name="claude:search" content="An academic personal website for a computational biologist, with research directions illustrated by schematic figures, software tools, a filterable publication list, appointments, talks, mentoring and contact details. A bright hero shows the ProTiler platform schematic. Also called a faculty homepage, lab page or online CV.">
 <meta name="description" content="Wei He, PhD — computational biologist at MD Anderson Cancer Center building AI methods that link protein structure with CRISPR functional genomics.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -54,9 +54,9 @@ nav .scroll a:hover{color:var(--onDeep);background:var(--deep2)}
 .btn.pri{background:var(--coral);border-color:var(--coral);color:#fff}
 .btn:hover{border-color:var(--onDeep)}
 .btn svg{width:18px;height:18px;fill:currentColor}
-.fig{background:var(--fig);border:1px solid var(--edge);box-shadow:0 20px 50px -30px #0b6fa855;border-radius:18px;padding:18px 18px 12px}
-.fig svg{display:block;width:100%;height:auto}
-.fig .cap{font-size:13px;color:var(--muteDeep);margin-top:8px}
+.fig{background:#fff;border:1px solid var(--edge);box-shadow:0 20px 50px -30px #0b6fa855;border-radius:18px;padding:18px 18px 12px}
+.fig img{display:block;width:100%;height:auto;border-radius:8px}
+.fig .cap{font-size:13.5px;color:#4d5f6b;margin-top:10px;padding:0 4px}
 .hero .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:clamp(36px,5vw,64px);border-top:1px solid var(--edge)}
 .stats div{padding:20px 16px 0 0}
 .stats b{display:block;font:300 clamp(36px,4.4vw,56px)/1 "Hanken Grotesk",sans-serif;color:var(--onDeep)}
@@ -64,12 +64,23 @@ nav .scroll a:hover{color:var(--onDeep);background:var(--deep2)}
 .stats span{font-size:14px;color:var(--muteDeep)}
 
 /* research */
-.themes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px;background:var(--line);border:2px solid var(--line);border-radius:16px;overflow:hidden}
-.theme{background:var(--bg);padding:clamp(22px,3vw,36px)}
-.theme .k{font-size:14px;color:var(--accent);font-weight:600;margin-bottom:8px}
-.theme p{color:var(--mute);margin:10px 0 0}
-.theme .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.plat{max-width:860px;margin-bottom:clamp(40px,5vw,72px)}
+.plat p{color:var(--mute);margin-top:12px}
+.shot{margin:0;background:#fff;border:1px solid var(--line);border-radius:14px;padding:clamp(8px,1.2vw,14px);box-shadow:0 18px 40px -28px #0b2a4066}
+.shot a{display:block;cursor:zoom-in}
+.shot img{display:block;width:100%;height:auto;border-radius:6px}
+.shot figcaption{font-size:13.5px;color:#4d5f6b;padding:10px 4px 2px}
+.dirs{display:grid;gap:0;border-top:1px solid var(--line)}
+.dir{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(24px,4vw,56px);align-items:center;padding-block:clamp(28px,4vw,48px);border-bottom:1px solid var(--line)}
+.dir:nth-child(even) .txt{order:2}
+.dir.nofig{grid-template-columns:minmax(0,1fr)}
+.dir.nofig .txt{max-width:820px}
+.dir .k{font-size:14px;color:var(--accent);font-weight:600;margin-bottom:8px}
+.dir h3{font-size:clamp(21px,2.2vw,26px)}
+.dir p{color:var(--mute);margin:12px 0 0}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
 .tag{font-size:13px;padding:3px 10px;border-radius:999px;background:var(--alt);color:var(--ink)}
+@media(max-width:860px){.plat,.dir{grid-template-columns:minmax(0,1fr)}.dir:nth-child(even) .txt{order:0}}
 
 /* software */
 .tools{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
@@ -155,8 +166,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
       </div>
     </div>
     <figure class="fig" style="margin:0">
-      <svg id="hero" viewBox="0 0 640 400" role="img" aria-label="Illustration: a CRISPR tiling-screen signal along a protein, with peaks over the domains it identifies as essential"></svg>
-      <figcaption class="cap">Illustration of the idea behind ProTiler: tiling sgRNAs along a protein reveals the domains a cell depends on.</figcaption>
+      <a href="figs/platform.jpg" style="display:block;cursor:zoom-in"><img src="figs/platform.jpg" alt="ProTiler platform: multiplex library design, CRISPR tiling screens, the ProTiler computational suite and high-resolution protein function" width="1320" height="700"></a>
+      <figcaption class="cap">The ProTiler platform: optimised guide design feeds modality-matched tiling screens, and the ProTiler suite turns screen signal into domain-, substructure- and residue-level insight.</figcaption>
     </figure>
   </div>
   <div class="wrap stats">
@@ -169,13 +180,14 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 
 <section class="band" id="research">
   <div class="wrap">
-    <div class="head">
+    <div class="plat">
       <div>
-        <h2>Experimentally grounded AI for protein function</h2>
-        <p class="lede">My program develops biological AI that is trained and tested against causal screens — to predict functional protein units, interpret disease variants and find mutation-selective vulnerabilities in epigenetic regulators and C2H2 zinc-finger proteins.</p>
+        <h2>Decoding protein function below the gene</h2>
+        <p class="lede">Sequencing has catalogued millions of coding variants, but most cannot yet be interpreted. My lab combines AI — AlphaFold structures, protein language models and graph neural networks — with dense CRISPR tiling perturbation to find <b>functional structural units</b>: groups of residues that act together to support a specific protein function.</p>
+        <p>The aim is threefold: better variant interpretation, therapeutic targets at substructure resolution, and a mechanistic view of disease. A methods arm learns functional organisation from perturbations and structure; a biology arm maps domain- and residue-level mechanisms in protein families.</p>
       </div>
     </div>
-    <div class="themes" id="themes"></div>
+    <div class="dirs" id="dirs"></div>
   </div>
 </section>
 
@@ -266,13 +278,13 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 {
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
-const themes=[
- {k:'Functional structural units',t:'Which parts of a protein does a cell need?',p:'ProTiler and its successor ProTiler-FSU combine tiling-screen signal with AlphaFold structure and language-model embeddings to define functional units at domain and sub-domain resolution.',tags:['CRISPR tiling','AlphaFold','GNNs']},
- {k:'Mutation to phenotype',t:'Reading variant effects at residue resolution',p:'ProTiler-Mut maps base- and prime-editing mutagenesis screens onto residues, substructures and interfaces, and finds separation-of-function mutations that break one activity while sparing another.',tags:['Base editing','Prime editing','Variant interpretation']},
- {k:'C2H2 zinc-finger proteins',t:'Finger-resolved maps of the largest TF family',p:'Systematic, finger-by-finger functional mapping of human C2H2 zinc-finger proteins to reveal which fingers drive cancer dependencies.',tags:['Transcription factors','Cancer dependency']},
- {k:'Epigenetic regulators & CRISPR design',t:'Selective vulnerabilities and better guides',p:'Mutation-selective vulnerabilities in chromatin regulators such as PRMTs and p300, built on models of sgRNA efficiency and specificity (MOFF, GuideVar, GuidePro).',tags:['PRMT5','p300','Off-target prediction']}
+const dirs=[
+ {k:'Direction 1 · Methods',t:'Functional structural units across the human proteome',p:'ProTiler-FSU pools tiling data from CRISPR knockout, base and prime editing, saturation genome editing and deep mutational scanning, and uses an E(n)-equivariant graph neural network over predicted residue-contact graphs to recover spatially coherent residue groups with shared functional effects. FSU maps are then used to sharpen variant-effect predictors such as AlphaMissense, REVEL and EVE.',tags:['ProTiler-FSU','Equivariant GNN','ESM-2','Variant interpretation'],f:'fsu',w:961,h:541,c:'ProTiler-FSU: a unified AI framework to identify functional structural units from dense protein tiling screens.'},
+ {k:'Direction 2 · Biology',t:'Separation-of-function mutations in epigenetic regulators',p:'Base-editor tiling screens find mutations that disrupt one activity, interaction or drug response of a regulator while preserving its other essential functions — starting with EP300 and CREBBP under HDAC-inhibitor treatment, then PRMTs, DNMTs, HDACs, KDMs and BET proteins. The goal is mutation-selective vulnerabilities that knockout screens cannot see.',tags:['Base editing','EP300 / CBP','HDAC inhibitors','ProTiler-Mut']},
+ {k:'Direction 3 · Biology',t:'Finger-resolved maps of C2H2 zinc-finger proteins',p:'C2H2 zinc-finger proteins are the largest family of human transcription factors. Family-wide CROP-seq and base-editor tiling across about 600 fingers in 40 proteins classify each finger as core, modulatory, redundant or autoinhibitory for gene and transposable-element control, giving a framework for cancer mutations in repeated domains.',tags:['CROP-seq','Single-cell','scProTiler','Transposable elements'],f:'zinc-finger',w:1144,h:541,c:'Finger-resolved functional assignment of C2H2 zinc-finger proteins at single-cell resolution.'},
+ {k:'Direction 4 · Methods',t:'Predicting methylation-reader specificity',p:'Reader specificity is set by aromatic-cage geometry, not sequence. Candidate aromatic pockets across the proteome become residue-level 3D graphs, embedded by a contrastively pretrained equivariant GNN to support similarity search, clustering and reader prediction — building on our discovery of SART3 as a methylarginine reader.',tags:['Self-supervised learning','Aromatic cages','Arginine methylation'],f:'reader',w:938,h:469,c:'Structure-based graph learning for methylation-reader pocket prediction and specificity.'}
 ];
-document.getElementById('themes').innerHTML=themes.map(x=>`<div class="theme"><div class="k">${x.k}</div><h3>${x.t}</h3><p>${x.p}</p><div class="tags">${x.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div></div>`).join('');
+document.getElementById('dirs').innerHTML=dirs.map(x=>`<article class="dir${x.f?'':' nofig'}"><div class="txt"><div class="k">${x.k}</div><h3>${x.t}</h3><p>${x.p}</p><div class="tags">${x.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div></div>${x.f?`<figure class="shot"><a href="figs/${x.f}.jpg"><img src="figs/${x.f}.jpg" alt="${x.c}" width="${x.w}" height="${x.h}" loading="lazy"></a><figcaption>${x.c}</figcaption></figure>`:''}</article>`).join('');
 
 const tools=[
  {n:'ProTiler-Mut',y:'Cell Systems 2026',d:'Mutation-to-phenotype mapping from tiling mutagenesis screens at residue, substructure and interface resolution.',p:'https://doi.org/10.1016/j.cels.2026.101651',new:1},
@@ -331,29 +343,6 @@ render();
 
 document.getElementById('rev').innerHTML=['Nature Communications','Bioinformatics','PLOS Computational Biology','npj Genomic Medicine','Computers in Biology and Medicine','BioFactors','Frontiers in Oncology','FEBS Open Bio','Chemical Biology & Drug Design','J. Bioinformatics & Computational Biology'].map(j=>`<span class="tag">${esc(j)}</span>`).join('');
 
-// hero illustration: tiling score, structure confidence, domain map
-const svg=document.getElementById('hero');
-let s=7;const rnd=()=>(s=(s*16807)%2147483647)/2147483647;
-const W=640,x0=118,x1=622,N=150,doms=[[0.16,0.27,'Zinc-finger array'],[0.47,0.66,'Catalytic domain'],[0.82,0.88,'Interface']];
-const inD=t=>doms.some(d=>t>=d[0]&&t<=d[1]);
-const g=t=>doms.reduce((a,d)=>{const c=(d[0]+d[1])/2,w=(d[1]-d[0])/2;return a+Math.exp(-(((t-c)/w)**2)*1.6)},0);
-const bw=(x1-x0)/N;let bars='',pl='';
-for(let i=0;i<N;i++){const t=i/(N-1),v=Math.min(1,g(t)*0.85+rnd()*0.22-0.04),h=Math.max(2,v*120);
- bars+=`<rect x="${(x0+i*bw).toFixed(1)}" y="${(150-h).toFixed(1)}" width="${(bw*0.62).toFixed(1)}" height="${h.toFixed(1)}" rx="1" ${inD(t)&&v>0.45?'fill="#f2554a"':'class="b0"'}/>`;
- const c=Math.min(1,0.35+g(t)*0.6+rnd()*0.08);pl+=`${i?'L':'M'}${(x0+i*bw).toFixed(1)} ${(260-c*70).toFixed(1)}`;}
-const lab=(y,a,b)=>`<text x="0" y="${y}" class="t1" font-size="14" font-weight="600" font-family="Inter,sans-serif">${a}</text><text x="0" y="${y+18}" class="t2" font-size="12.5" font-family="Inter,sans-serif">${b}</text>`;
-const dx=t=>x0+t*(x1-x0);
-svg.innerHTML=`
-<line x1="${x0}" y1="150" x2="${x1}" y2="150" class="ax"/>
-${bars}
-${lab(80,'CRISPR','tiling score')}
-<line x1="${x0}" y1="260" x2="${x1}" y2="260" class="ax"/>
-<path d="${pl}" fill="none" class="ln" stroke-width="2"/>
-${lab(214,'Structure','confidence')}
-<rect x="${x0}" y="318" width="${x1-x0}" height="10" rx="5" class="bk"/>
-${doms.map(d=>`<rect x="${dx(d[0])}" y="306" width="${dx(d[1])-dx(d[0])}" height="34" rx="8" fill="#f2554a"/><text x="${(dx(d[0])+dx(d[1]))/2}" y="362" text-anchor="middle" class="t1" font-size="12.5" font-family="Inter,sans-serif">${d[2]}</text><line x1="${(dx(d[0])+dx(d[1]))/2}" y1="${306}" x2="${(dx(d[0])+dx(d[1]))/2}" y2="160" stroke="#f2554a" stroke-opacity=".4" stroke-dasharray="3 4"/>`).join('')}
-${lab(318,'Protein','N → C')}
-<text x="${x0}" y="392" class="t2" font-size="12" font-family="Inter,sans-serif">Residue 1</text><text x="${x1}" y="392" text-anchor="end" class="t2" font-size="12" font-family="Inter,sans-serif">Residue 900</text>`;
 }
 </script>
 </body>
