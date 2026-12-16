@@ -68,7 +68,12 @@ nav .scroll a:hover{color:var(--onDeep);background:var(--deep2)}
 .stats span{font-size:14px;color:var(--muteDeep)}
 
 /* research */
-.plat{max-width:860px;margin-bottom:clamp(40px,5vw,72px)}
+.plat{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:center;margin-bottom:clamp(36px,5vw,64px)}
+.ov{margin:0;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:clamp(10px,1.6vw,18px)}
+.ov svg{display:block;width:100%;height:auto;font-family:Inter,system-ui,sans-serif}
+.ov .in{fill:var(--alt);stroke:var(--line)}.ov .am{fill:color-mix(in srgb,var(--sky) 9%,var(--bg));stroke:var(--sky)}.ov .ab{fill:color-mix(in srgb,var(--accent) 8%,var(--bg));stroke:var(--accent)}
+.ov .cd{fill:var(--bg);stroke:var(--line)}.ov .t1{fill:var(--ink)}.ov .t2{fill:var(--mute)}.ov .ts{fill:var(--sky)}.ov .ta{fill:var(--accent)}.ov .tw{fill:#fff}
+.ov .ln{stroke:var(--mute);stroke-width:1.6;fill:none}.ov .ah{fill:var(--mute)}.ov .nm{fill:var(--sky)}.ov .nb{fill:var(--accent)}.ov .bar{fill:var(--accent)}.ov figcaption{font-size:13.5px;color:var(--mute);padding:8px 4px 0}
 .plat p{color:var(--mute);margin-top:12px}
 .shot{margin:0;background:#fff;border:1px solid var(--line);border-radius:14px;padding:clamp(8px,1.2vw,14px);box-shadow:0 18px 40px -28px #0b2a4066}
 .shot a{display:block;cursor:zoom-in}
@@ -191,6 +196,33 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
         <p class="lede">Sequencing has catalogued millions of coding variants, but most cannot yet be interpreted. My lab combines AI — AlphaFold structures, protein language models and graph neural networks — with dense CRISPR tiling perturbation to find <b>functional structural units</b>: groups of residues that act together to support a specific protein function.</p>
         <p>The aim is threefold: better variant interpretation, therapeutic targets at substructure resolution, and a mechanistic view of disease. A methods arm learns functional organisation from perturbations and structure; a biology arm maps domain- and residue-level mechanisms in protein families.</p>
       </div>
+      <figure class="ov">
+        <svg viewBox="0 0 680 444" role="img" aria-label="Research program overview: AI models and dense CRISPR tiling feed a methods arm (directions 1 and 4) and a biology arm (directions 2 and 3) that refine each other, converging on functional structural units for variant interpretation, substructure-level targets and disease mechanism">
+          <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ah" d="M0 0L10 5L0 10z"/></marker></defs>
+          <rect class="in" x="10" y="8" width="320" height="46" rx="23"/><text class="t1" x="170" y="28" text-anchor="middle" font-size="14" font-weight="600">AI models</text><text class="t2" x="170" y="45" text-anchor="middle" font-size="12.5">AlphaFold · protein language models · GNNs</text>
+          <rect class="in" x="350" y="8" width="320" height="46" rx="23"/><text class="t1" x="510" y="28" text-anchor="middle" font-size="14" font-weight="600">Dense CRISPR tiling</text><text class="t2" x="510" y="45" text-anchor="middle" font-size="12.5">Knockout · base &amp; prime editing · SGE / DMS</text>
+          <path class="ln" d="M150 56V86" marker-end="url(#ah)"/><path class="ln" d="M530 56V86" marker-end="url(#ah)"/>
+          <rect class="am" x="10" y="90" width="280" height="198" rx="14"/><text class="ts" x="26" y="116" font-size="15" font-weight="700">Methods arm</text>
+          <rect class="ab" x="390" y="90" width="280" height="198" rx="14"/><text class="ta" x="406" y="116" font-size="15" font-weight="700">Biology arm</text>
+          <g font-size="13.5">
+            <rect class="cd" x="22" y="130" width="256" height="66" rx="10"/><circle class="nm" cx="46" cy="163" r="13"/><text class="tw" x="46" y="168" text-anchor="middle" font-weight="700">1</text><text class="t1" x="68" y="158" font-weight="600">Functional structural units</text><text class="t2" x="68" y="177" font-size="12.5">ProTiler-FSU · equivariant GNN</text>
+            <rect class="cd" x="22" y="208" width="256" height="66" rx="10"/><circle class="nm" cx="46" cy="241" r="13"/><text class="tw" x="46" y="246" text-anchor="middle" font-weight="700">4</text><text class="t1" x="68" y="236" font-weight="600">Methylation-reader specificity</text><text class="t2" x="68" y="255" font-size="12.5">Aromatic-pocket graph learning</text>
+            <rect class="cd" x="402" y="130" width="256" height="66" rx="10"/><circle class="nb" cx="426" cy="163" r="13"/><text class="tw" x="426" y="168" text-anchor="middle" font-weight="700">2</text><text class="t1" x="448" y="158" font-weight="600">Separation-of-function</text><text class="t2" x="448" y="177" font-size="12.5">EP300, CBP and other regulators</text>
+            <rect class="cd" x="402" y="208" width="256" height="66" rx="10"/><circle class="nb" cx="426" cy="241" r="13"/><text class="tw" x="426" y="246" text-anchor="middle" font-weight="700">3</text><text class="t1" x="448" y="236" font-weight="600">Finger-resolved C2H2 maps</text><text class="t2" x="448" y="255" font-size="12.5">Base-editor tiling · CROP-seq</text>
+          </g>
+          <text class="t2" x="340" y="146" text-anchor="middle" font-size="12.5">prioritise</text><path class="ln" d="M294 158H386" marker-end="url(#ah)"/>
+          <path class="ln" d="M386 226H294" marker-end="url(#ah)"/><text class="t2" x="340" y="246" text-anchor="middle" font-size="12.5">validate</text>
+          <path class="ln" d="M150 290V318" marker-end="url(#ah)"/><path class="ln" d="M530 290V318" marker-end="url(#ah)"/>
+          <rect class="bar" x="90" y="322" width="500" height="42" rx="21"/><text class="tw" x="340" y="348" text-anchor="middle" font-size="14.5" font-weight="700">Residue-level maps of protein function</text>
+          <path class="ln" d="M115 366V392" marker-end="url(#ah)"/><path class="ln" d="M340 366V392" marker-end="url(#ah)"/><path class="ln" d="M565 366V392" marker-end="url(#ah)"/>
+          <g font-size="13.5" font-weight="600" text-anchor="middle">
+            <rect class="cd" x="10" y="396" width="210" height="40" rx="20"/><text class="t1" x="115" y="421">Variant interpretation</text>
+            <rect class="cd" x="235" y="396" width="210" height="40" rx="20"/><text class="t1" x="340" y="421">Substructure-level targets</text>
+            <rect class="cd" x="460" y="396" width="210" height="40" rx="20"/><text class="t1" x="565" y="421">Disease mechanism</text>
+          </g>
+        </svg>
+        <figcaption>Two arms that refine each other: models prioritise and interpret screens; screens test and refine the models.</figcaption>
+      </figure>
     </div>
     <div class="dirs" id="dirs"></div>
   </div>
