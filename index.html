@@ -44,6 +44,8 @@ nav .scroll a:hover{color:var(--onDeep);background:var(--deep2)}
 .hero{background:radial-gradient(120% 100% at 90% 0%,var(--deep2),var(--deep) 65%);color:var(--onDeep)}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(28px,4vw,48px)}
 .intro{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:clamp(24px,3.5vw,56px);align-items:center}
+.hero{min-height:calc(100vh - var(--navh,57px));min-height:calc(100svh - var(--navh,57px));display:flex;flex-direction:column;justify-content:center}
+.hero>.wrap{width:100%}
 .hero.band{padding-block:clamp(20px,2.6vw,40px) clamp(18px,2.4vw,32px)}
 .intro .sum{margin:0;max-width:none;font-size:16px}
 .hero h1{white-space:nowrap;font-size:clamp(36px,4.2vw,58px);font-weight:300;letter-spacing:-.02em;color:var(--onDeep)}
@@ -313,6 +315,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 
 <script>
 {
+const nav=document.querySelector('nav'),setNav=()=>document.documentElement.style.setProperty('--navh',nav.offsetHeight+'px');setNav();addEventListener('resize',setNav);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 const dirs=[
